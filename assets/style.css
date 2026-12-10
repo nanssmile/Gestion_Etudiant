@@ -623,10 +623,12 @@ select.status-refusee{border-color:#b42318!important;background:#fdeeee!importan
 .students-search-submit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .students-list-page .students-search-controls .students-search-submit:hover{background:#36109d}
 .students-filter{position:relative;flex:none}
-.students-filter-controls{display:flex;align-items:center;justify-content:flex-end;padding:0}
-.students-filter summary{min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border:1px solid #cfc8ed;border-radius:12px;background:#fff;color:#332078;font-size:.85rem;font-weight:600;list-style:none;cursor:pointer}
+.students-filter-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0}
+.students-filter summary,.students-export{min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border:1px solid #cfc8ed;border-radius:12px;background:#fff;color:#332078;font-size:.85rem;font-weight:600}
+.students-filter summary{list-style:none;cursor:pointer}
+.students-export{text-decoration:none;white-space:nowrap}
 .students-filter summary::-webkit-details-marker{display:none}
-.students-filter summary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.students-filter summary svg,.students-export svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:none}
 .students-filter[open] summary{background:#f0edff}
 .students-filter-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:10;width:230px;display:grid;gap:8px;padding:14px;border:1px solid #dfe2f2;border-radius:14px;background:#fff;box-shadow:0 10px 24px rgba(32,27,83,.18)}
 .students-list-page .students-filter-panel label{margin:0;color:#353750;font-size:.8rem;font-weight:600}
@@ -680,8 +682,8 @@ select.status-refusee{border-color:#b42318!important;background:#fdeeee!importan
   .students-search-controls{grid-template-columns:minmax(0,1fr) auto;gap:7px}
   .students-list-page .students-search-controls .students-search-submit{padding:8px 10px}
   .students-search-submit{font-size:0!important}
-  .students-filter summary{padding:8px 10px;font-size:0}
-  .students-filter summary svg{width:19px;height:19px}
+  .students-filter summary,.students-export{padding:8px 10px;font-size:0}
+  .students-filter summary svg,.students-export svg{width:19px;height:19px}
   .students-filter-panel{right:0;width:min(230px,calc(100vw - 40px))}
   .students-list-page .students-table,.students-list-page .students-table tbody{display:block}
   .students-list-page .students-table tr:first-child{display:none}
@@ -734,7 +736,7 @@ select.status-refusee{border-color:#b42318!important;background:#fdeeee!importan
 .students-list-page .students-search-controls .students-search-submit,
 .students-list-page .students-search-controls .students-search-submit:hover,
 .students-list-page .students-filter-panel .btn{background:#111;color:#fff;box-shadow:none}
-.students-list-page .students-filter summary{border-color:#bbb;background:#fff;color:#111}
+.students-list-page .students-filter summary,.students-list-page .students-export{border-color:#bbb;background:#fff;color:#111}
 .students-list-page .students-filter[open] summary{background:#eee}
 .students-list-page .students-filter-panel{border-color:#ccc;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.14)}
 .students-list-page .students-filter-panel label{color:#222}

@@ -57,6 +57,49 @@ $st = $pdo->prepare($sql);
 $st->execute($parametres);
 $etudiants = $st->fetchAll();
 
+$parametresExport = array_filter([
+    'q' => $q,
+    'niveau' => $niveau,
+    'statut' => $statut,
+], static fn ($valeur) => $valeur !== '');
+$urlExportCsv = 'liste.php?' . http_build_query($parametresExport + ['export' => 'csv']);
+
+if (($_GET['export'] ?? '') === 'csv') {
+    header('Content-Type: text/csv; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="etudiants-' . date('Y-m-d') . '.csv"');
+    header('X-Content-Type-Options: nosniff');
+
+    $sortie = fopen('php://output', 'w');
+    if ($sortie === false) {
+        throw new RuntimeException('Impossible de générer le fichier CSV.');
+    }
+
+    fwrite($sortie, "\xEF\xBB\xBF");
+    fputcsv($sortie, ['Matricule', 'Nom', 'Prénom', 'Département', 'Parcours', 'Niveau', 'Statut'], ';', '"', '');
+    foreach ($etudiants as $etudiant) {
+        $ligne = [
+            $etudiant['matricule'],
+            $etudiant['nom'],
+            $etudiant['prenom'],
+            $etudiant['departement'],
+            $etudiant['parcours'],
+            $etudiant['niveau'],
+            match ($etudiant['statut_inscription']) {
+                'validee' => 'Validée',
+                'refusee' => 'Refusée',
+                default => 'En attente',
+            },
+        ];
+        $ligne = array_map(static function ($valeur): string {
+            $valeur = (string) $valeur;
+            return preg_match('/^[\x00-\x20]*[=+\-@]/', $valeur) === 1 ? "'" . $valeur : $valeur;
+        }, $ligne);
+        fputcsv($sortie, $ligne, ';', '"', '');
+    }
+    fclose($sortie);
+    exit;
+}
+
 $titre = 'Liste des étudiants';
 require '../includes/header.php';
 ?>
@@ -130,6 +173,10 @@ require '../includes/header.php';
           <button class="btn" type="submit">Appliquer</button>
         </div>
       </details>
+      <a class="students-export" href="<?= h($urlExportCsv) ?>" aria-label="Exporter la liste des étudiants en CSV">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"></path></svg>
+        Exporter en CSV
+      </a>
     </div>
   </form>
   <div class="table-wrap students-table-wrap">
