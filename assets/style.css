@@ -1192,6 +1192,9 @@ html.department-document::-webkit-scrollbar,html.department-document *::-webkit-
 html.inscriptions-document{overflow-x:clip;scrollbar-width:none;-ms-overflow-style:none}
 html.inscriptions-document,html.inscriptions-document *{scrollbar-width:none!important;-ms-overflow-style:none!important}
 html.inscriptions-document::-webkit-scrollbar,html.inscriptions-document *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html.account-document{overflow-x:clip;scrollbar-width:none;-ms-overflow-style:none}
+html.account-document,html.account-document *{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html.account-document::-webkit-scrollbar,html.account-document *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 body.trash-page{overflow-x:clip;scrollbar-width:none;-ms-overflow-style:none}
 body.trash-page::-webkit-scrollbar,.trash-page .table-wrap::-webkit-scrollbar{display:none}
 .trash-page .table-wrap{max-width:100%;scrollbar-width:none;-ms-overflow-style:none}

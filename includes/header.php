@@ -7,6 +7,7 @@ $estDetailEtudiant = $pageActuelle === 'detail.php';
 $estDepartements = $pageActuelle === 'departements.php';
 $estInscriptions = $pageActuelle === 'inscriptions.php';
 $estCompte = $pageActuelle === 'compte.php';
+$estUtilisateurs = $pageActuelle === 'users.php';
 $estCorbeille = $pageActuelle === 'corbeille.php';
 $navigation = [
     ['Étudiants', 'liste.php', ['liste.php', 'detail.php', 'modifier.php', 'supprimer.php']],
@@ -34,7 +35,7 @@ if ($nomCompteNav === '') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr"<?= $estCorbeille ? ' class="trash-document"' : ($estListeEtudiants ? ' class="students-document"' : ($estDepartements ? ' class="department-document"' : ($estInscriptions ? ' class="inscriptions-document"' : ''))) ?>>
+<html lang="fr"<?= $estCorbeille ? ' class="trash-document"' : ($estListeEtudiants ? ' class="students-document"' : ($estDepartements ? ' class="department-document"' : ($estInscriptions ? ' class="inscriptions-document"' : (($estCompte || $estUtilisateurs) ? ' class="account-document"' : '')))) ?>>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
