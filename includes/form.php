@@ -37,9 +37,6 @@ $err = fn($k) => isset($erreurs[$k]) ? '<span class="err">' . h($erreurs[$k]) . 
   </fieldset>
   <div class="form-grid">
 
-    <label>Matricule 
-      <input id="matricule-affiche" name="matricule_affiche" value="<?= $etudiant ? h($d['matricule']) : 'Généré à l\'inscription' ?>" disabled></label>
-
     <label>Nom *
       <input name="nom" value="<?= h($d['nom']) ?>"><?= $err('nom') ?></label>
 
