@@ -72,7 +72,7 @@ require '../includes/header.php';
   </svg>
   <div>
     <h1 id="students-welcome-title">Bienvenue&nbsp;!</h1>
-    <p>Gérez facilement la liste de vos étudiants</p>
+    <p>Gérez facilement la liste des étudiants</p>
   </div>
 </section>
 <section class="students-metrics" aria-label="Résumé">
