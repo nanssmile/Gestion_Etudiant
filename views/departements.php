@@ -16,12 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare('INSERT INTO departements (nom, code, prefixe) VALUES (?, ?, ?)')->execute([$nom, $code, $prefixe]);
         } elseif ($section === 'departement' && $action === 'update' && $id) {
             $pdo->prepare('UPDATE departements SET nom=?, code=?, prefixe=? WHERE id=?')->execute([$nom, $code, $prefixe, $id]);
-        } elseif ($section === 'departement' && $action === 'delete' && $id) {
-            $check = $pdo->prepare('SELECT COUNT(*) FROM etudiants WHERE departement_id=? AND deleted_at IS NULL');
-            $check->execute([$id]);
-            if ((int) $check->fetchColumn() === 0) {
-                $pdo->prepare('DELETE FROM departements WHERE id=?')->execute([$id]);
-            }
         } elseif ($section === 'parcours' && $action === 'create' && $nom !== '' && $departement_id) {
             $pdo->prepare('INSERT INTO parcours (nom, departement_id) VALUES (?, ?)')->execute([$nom, $departement_id]);
         } elseif ($section === 'parcours' && $action === 'update' && $id && $nom !== '' && $departement_id) {
@@ -81,10 +75,6 @@ require '../includes/header.php';
       <div class="department-row-actions">
         <button class="btn btn-sm department-edit-button" type="button" onclick="afficherModificationDepartement(<?= (int) $d['id'] ?>)">Modifier</button>
         <button class="btn btn-sm btn-sec" type="button" onclick="afficherParcours()">Parcours</button>
-        <form method="post" style="display:inline">
-          <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$d['id'] ?>">
-          <button class="btn btn-sm btn-bad" type="button" onclick="if(confirm('Supprimer ce département ?')) this.form.submit()">Supprimer</button>
-        </form>
       </div>
     </td>
   </tr>
